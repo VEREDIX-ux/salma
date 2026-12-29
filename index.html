@@ -13,15 +13,15 @@
 <style>
   :root{
     --bg:#140812; --bg2:#2c0f26; --ink:#fff5f7; --muted:#eec9d6;
-    --rose:#ff2e4d; --rose2:#ff8fab; --gold:#f6c177; --card:rgba(255,255,255,.07);
-    --card2:rgba(255,255,255,.11);
+    --rose:#ff2e4d; --rose2:#ff8fab; --gold:#f6c177; --card:rgba(255,255,255,.10);
+    --card2:rgba(255,255,255,.15);
     --line:rgba(255,143,171,.30); --shadow:rgba(255,77,126,.35);
     --star:255,220,232; --navbg:rgba(28,10,24,.72);
   }
   @media (prefers-color-scheme: light){
     :root{
       --bg:#fff0f3; --bg2:#ffd6e0; --ink:#4a1025; --muted:#8a4460;
-      --rose:#d90429; --rose2:#ff6b9d; --gold:#b97e1e; --card:rgba(255,255,255,.55);
+      --rose:#d90429; --rose2:#ff6b9d; --gold:#b97e1e; --card:rgba(255,255,255,.68);
       --card2:rgba(255,255,255,.8);
       --line:rgba(233,30,99,.25); --shadow:rgba(233,30,99,.28);
       --star:233,30,99; --navbg:rgba(255,240,243,.78);
@@ -37,9 +37,9 @@
       var(--bg);
     min-height:100svh; overflow-x:hidden;
   }
-  #progress{position:fixed; top:0; right:0; height:3px; width:0; z-index:80;
-    background:linear-gradient(90deg,var(--gold),var(--rose),var(--rose2));
-    box-shadow:0 0 12px var(--shadow)}
+  #progress{position:fixed; top:0; right:0; height:3px; width:100%; z-index:80;
+    transform:scaleX(0); transform-origin:100% 50%; will-change:transform;
+    background:linear-gradient(90deg,var(--gold),var(--rose),var(--rose2))}
   #stars{position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:0}
   .float-heart{position:fixed; bottom:-40px; pointer-events:none; z-index:1; opacity:0;
     animation:rise linear forwards; will-change:transform,opacity}
@@ -59,7 +59,7 @@
   .orn::before,.orn::after{content:""; height:1px; flex:1;
     background:linear-gradient(90deg,transparent,var(--line),transparent)}
   .orn svg{width:18px; height:18px; flex:none}
-  .reveal{opacity:0; transform:translateY(26px); transition:opacity .8s ease, transform .8s ease}
+  .reveal{opacity:0; transform:translateY(18px); transition:opacity .55s ease, transform .55s ease}
   .reveal.in{opacity:1; transform:none}
 
   /* ---------- intro ---------- */
@@ -73,13 +73,12 @@
   #intro .for{color:var(--muted); font-size:1.3rem}
   #intro h1{font-size:clamp(4.2rem,17vw,7.2rem); line-height:1.55;
     background:linear-gradient(120deg,var(--rose2),var(--rose) 55%,var(--gold));
-    -webkit-background-clip:text; background-clip:text; color:transparent;
-    filter:drop-shadow(0 6px 26px var(--shadow))}
+    -webkit-background-clip:text; background-clip:text; color:transparent}
   #intro .hint{color:var(--muted); margin:2px 0 24px; font-size:1.3rem; line-height:2}
   #openBtn{border:0; cursor:pointer; background:none; padding:10px;
     min-width:44px; min-height:44px; -webkit-tap-highlight-color:transparent}
-  #openBtn svg{width:108px; height:108px; display:block;
-    filter:drop-shadow(0 10px 34px var(--shadow)); animation:beat 1.5s ease-in-out infinite}
+  #openBtn svg{width:108px; height:108px; display:block; will-change:transform;
+    animation:beat 1.5s ease-in-out infinite}
   @keyframes beat{0%,100%{transform:scale(1)}18%{transform:scale(1.13)}36%{transform:scale(.97)}54%{transform:scale(1.08)}}
   #openBtn span{display:block; margin-top:14px; font-family:"Aref Ruqaa",serif;
     font-weight:700; font-size:1.35rem; line-height:1.7; color:var(--ink)}
@@ -91,14 +90,13 @@
     filter:drop-shadow(0 0 22px rgba(246,193,119,.55))}
   .hero h1{font-size:clamp(3.6rem,15vw,6.2rem); line-height:1.55;
     background:linear-gradient(120deg,var(--rose2),var(--rose) 55%,var(--gold));
-    -webkit-background-clip:text; background-clip:text; color:transparent;
-    filter:drop-shadow(0 6px 26px var(--shadow))}
+    -webkit-background-clip:text; background-clip:text; color:transparent}
   .hero .line{font-family:"Amiri",serif; font-size:clamp(1.4rem,4.8vw,1.9rem);
     line-height:2.05; margin:8px auto 0; max-width:640px}
   .chips{display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:30px}
   .chip{display:inline-flex; align-items:center; gap:8px; padding:10px 20px; border-radius:999px;
     background:var(--card); border:1px solid var(--line); font-weight:700; font-size:1.2rem;
-    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px)}
+}
   .chip svg{width:17px; height:17px; flex:none}
   .scroll-cue{margin-top:46px; color:var(--muted); font-size:1.15rem}
   .scroll-cue svg{width:26px; height:26px; display:block; margin:6px auto 0;
@@ -107,13 +105,12 @@
 
   /* ---------- shared cards/buttons ---------- */
   .glass{background:var(--card); border:1px solid var(--line); border-radius:26px;
-    backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
-    box-shadow:0 24px 60px rgba(0,0,0,.18)}
+    box-shadow:0 12px 34px rgba(0,0,0,.18)}
   .ghost-btn{
     margin-top:26px; min-height:48px; padding:11px 28px; cursor:pointer;
     font-family:"Aref Ruqaa",serif; font-weight:700; font-size:1.2rem; line-height:1.7; color:var(--ink);
     background:var(--card); border:1px solid var(--line); border-radius:999px;
-    backdrop-filter:blur(10px); transition:transform .2s, border-color .2s, background .2s;
+    transition:transform .2s, border-color .2s, background .2s;
   }
   .ghost-btn:active{transform:scale(.96)}
   .ghost-btn:hover{border-color:var(--rose2)}
@@ -165,7 +162,7 @@
   .face{position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden;
     display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;
     border-radius:22px; padding:18px 14px; border:1px solid var(--line);
-    background:var(--card); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px)}
+    background:var(--card2)}
   .face.back{transform:rotateY(180deg);
     background:linear-gradient(150deg, var(--rose), #c2185b); color:#fff; border-color:transparent}
   .face svg{width:34px; height:34px}
@@ -188,7 +185,7 @@
   .promise{padding:26px 24px; border-radius:24px}
   .promise .ic{width:50px; height:50px; border-radius:16px; display:flex;
     align-items:center; justify-content:center; margin-bottom:14px;
-    background:linear-gradient(145deg,var(--rose2),var(--rose)); box-shadow:0 10px 26px var(--shadow)}
+    background:linear-gradient(145deg,var(--rose2),var(--rose)); box-shadow:0 6px 16px var(--shadow)}
   .promise .ic svg{width:26px; height:26px}
   .promise h3{margin:0 0 8px; font-family:"Aref Ruqaa",serif; font-weight:700; font-size:1.55rem; line-height:1.7}
   .promise p{margin:0; color:var(--muted); line-height:2; font-size:1.18rem}
@@ -198,7 +195,6 @@
   .worry{min-height:48px; padding:11px 22px; border-radius:999px; cursor:pointer;
     font-family:"Aref Ruqaa",serif; font-weight:700; font-size:1.2rem; line-height:1.7; color:var(--ink);
     background:var(--card); border:1px solid var(--line);
-    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
     transition:background .25s, color .25s, transform .2s, border-color .25s}
   .worry:active{transform:scale(.96)}
   .worry.active{background:linear-gradient(135deg,var(--rose2),var(--rose));
@@ -218,7 +214,7 @@
   #bigHeart{background:none; border:0; cursor:pointer; padding:8px; margin-top:26px;
     min-width:44px; min-height:44px; -webkit-tap-highlight-color:transparent}
   #bigHeart svg{width:min(200px,54vw); height:auto; display:block;
-    filter:drop-shadow(0 14px 40px var(--shadow)); transition:transform .15s}
+    transition:transform .15s; will-change:transform}
   #bigHeart:active svg{transform:scale(.92)}
   .meter{max-width:460px; height:16px; margin:26px auto 0; border-radius:999px;
     border:1px solid var(--line); background:var(--card); overflow:hidden}
@@ -241,7 +237,7 @@
     background:linear-gradient(135deg,var(--rose2),var(--rose));
     box-shadow:0 14px 38px var(--shadow)}
   #noBtn{left:30%; color:var(--ink); background:var(--card);
-    border:1px solid var(--line); backdrop-filter:blur(10px)}
+    border:1px solid var(--line)}
   #plea{min-height:1.9em; color:var(--rose2); font-family:"Amiri",serif;
     font-size:1.4rem; margin:0}
 
@@ -257,7 +253,7 @@
     bottom:calc(12px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
     display:flex; gap:2px; padding:7px; border-radius:999px; max-width:calc(100vw - 20px);
     background:var(--navbg); border:1px solid var(--line);
-    backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
     box-shadow:0 18px 44px rgba(0,0,0,.28);
   }
   #nav a{color:var(--muted); text-decoration:none; font-family:"Aref Ruqaa",serif; font-weight:700; font-size:1.02rem; line-height:1.7;
@@ -270,8 +266,7 @@
     position:fixed; top:calc(14px + env(safe-area-inset-top,0px)); inset-inline-start:14px; z-index:60;
     width:48px; height:48px; border-radius:50%; cursor:pointer;
     display:flex; align-items:center; justify-content:center;
-    background:var(--card); border:1px solid var(--line); color:var(--ink);
-    backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+    background:var(--card2); border:1px solid var(--line); color:var(--ink);
   }
   #musicBtn svg{width:22px; height:22px}
   #musicBtn .off{display:none}
@@ -522,13 +517,17 @@
 
   /* ---------- scroll progress ---------- */
   var progress = document.getElementById("progress");
-  function onScroll(){
+  var scrollTicking = false;
+  function updateProgress(){
+    scrollTicking = false;
     var h = document.documentElement;
     var max = h.scrollHeight - h.clientHeight;
-    progress.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+    progress.style.transform = "scaleX(" + (max > 0 ? h.scrollTop / max : 0) + ")";
   }
-  window.addEventListener("scroll", onScroll, {passive:true});
-  onScroll();
+  window.addEventListener("scroll", function(){
+    if(!scrollTicking){ scrollTicking = true; requestAnimationFrame(updateProgress); }
+  }, {passive:true});
+  updateProgress();
 
   /* ---------- reveal on scroll ---------- */
   var revealEls = document.querySelectorAll(".reveal");
@@ -564,17 +563,24 @@
   /* ---------- stars ---------- */
   var canvas = document.getElementById("stars"), ctx = canvas.getContext("2d");
   var starRGB = getComputedStyle(document.documentElement).getPropertyValue("--star").trim() || "255,220,232";
-  var stars = [];
+  var stars = [], lastDraw = 0, starsRunning = false;
   function sizeCanvas(){
     canvas.width = window.innerWidth; canvas.height = window.innerHeight;
-    stars = [];
-    var n = Math.min(170, Math.floor(window.innerWidth * window.innerHeight / 9000));
+    stars = []; lastDraw = 0;
+    var n = Math.min(90, Math.floor(window.innerWidth * window.innerHeight / 16000));
     for(var i=0;i<n;i++) stars.push({x:Math.random()*canvas.width, y:Math.random()*canvas.height,
-      r:rand(.6,1.9), p:rand(0,Math.PI*2), s:rand(.008,.03)});
+      r:rand(.6,1.9), p:rand(0,Math.PI*2), s:rand(.016,.06)});
   }
   sizeCanvas();
-  window.addEventListener("resize", sizeCanvas);
-  (function drawStars(){
+  var resizeTimer = null;
+  window.addEventListener("resize", function(){
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function(){ sizeCanvas(); if(reduced) drawStars(1000); }, 150);
+  });
+  function drawStars(ts){
+    if(!reduced) requestAnimationFrame(drawStars);
+    if(document.hidden || ts - lastDraw < 33) return;
+    lastDraw = ts;
     ctx.clearRect(0,0,canvas.width,canvas.height);
     for(var i=0;i<stars.length;i++){
       var st = stars[i]; st.p += st.s;
@@ -583,12 +589,18 @@
       ctx.fillStyle = "rgba(" + starRGB + "," + a.toFixed(3) + ")";
       ctx.fill();
     }
-    if(!reduced) requestAnimationFrame(drawStars);
-  })();
+  }
+  function startStars(){
+    if(starsRunning || reduced) return;
+    starsRunning = true;
+    requestAnimationFrame(drawStars);
+  }
+  if(reduced) drawStars(1000);
 
   /* ---------- floating hearts ---------- */
   function spawnFloat(){
     if(document.hidden) return;
+    if(document.querySelectorAll(".float-heart").length >= 6) return;
     var el = document.createElement("div");
     el.className = "float-heart";
     el.style.left = rand(2,94) + "vw";
@@ -597,7 +609,13 @@
     document.body.appendChild(el);
     setTimeout(function(){ el.remove(); }, 13500);
   }
-  if(!reduced){ setInterval(spawnFloat, 1100); for(var i=0;i<5;i++) setTimeout(spawnFloat, i*350); }
+  var floatsStarted = false;
+  function startFloats(){
+    if(reduced || floatsStarted) return;
+    floatsStarted = true;
+    setInterval(spawnFloat, 2200);
+    for(var i=0;i<3;i++) setTimeout(spawnFloat, i*500);
+  }
 
   /* ---------- heart burst on tap ---------- */
   function burst(x, y, count){
@@ -620,7 +638,7 @@
   }
   document.addEventListener("pointerdown", function(e){
     if(e.target.closest("button, a")) return;
-    burst(e.clientX, e.clientY, 7);
+    burst(e.clientX, e.clientY, 5);
   });
 
   /* ---------- gentle music (WebAudio) ---------- */
@@ -662,8 +680,9 @@
   var opened = false;
   document.getElementById("openBtn").addEventListener("click", function(e){
     if(opened) return; opened = true;
-    burst(e.clientX, e.clientY, 26);
+    burst(e.clientX, e.clientY, 18);
     document.getElementById("intro").classList.add("gone");
+    startStars(); startFloats();
     startMusic();
     setTimeout(startTyping, 700);
   });
@@ -679,18 +698,18 @@
     if(reduced){ typedEl.textContent = LETTER; caret.style.display = "none"; return; }
     var i = 0;
     function step(){
-      i++;
+      var seg = LETTER.slice(i, i + 2);
+      i += 2;
       typedEl.textContent = LETTER.slice(0, i);
-      var ch = LETTER[i-1];
       if(i >= LETTER.length){
         clearInterval(typeTimer);
         setTimeout(function(){ caret.style.display = "none"; }, 1600);
-      } else if(ch === "." || ch === "…" || ch === "\n"){
+      } else if(/[.…\n]/.test(seg)){
         clearInterval(typeTimer);
-        setTimeout(function(){ typeTimer = setInterval(step, 30); }, 380);
+        setTimeout(function(){ typeTimer = setInterval(step, 58); }, 380);
       }
     }
-    typeTimer = setInterval(step, 30);
+    typeTimer = setInterval(step, 58);
   }
   document.getElementById("replayBtn").addEventListener("click", startTyping);
 
@@ -790,7 +809,7 @@
     {q:"لو تعبت أو ضعفت؟",
      a:"في تعبك هتلاقيني سندك، وفي ضعفك هتلاقيني قوتك. مش هسيبك تشيلي همك لوحدك أبدًا، وهفضل جنبك لحد ما تقفي على رجليكي تاني وأقوى من الأول ♥️"},
     {q:"لو الدنيا ضاقت بينا؟",
-     a:"لو الدنيا كلها ضاقت، حضني وقلبي هيفضلوا أوسع مكان ليكي. إحنا اخترنا بعض في الرخا، وهنفضل مختارين بعض في الشدة. ده وعدي ليكي انتي ♥️ ووعدي ما بيوقعش أبدًا ♥️♥️"}
+     a:"لو الدنيا كلها ضاقت، قلبي هيفضل أوسع مكان ليكي. إحنا اخترنا بعض في الرخا، وهنفضل مختارين بعض في الشدة. ده وعدي ليكي انتي ♥️ ووعدي ما بيوقعش أبدًا ♥️♥️"}
   ];
   var worriesEl = document.getElementById("worries");
   var answerQ = document.getElementById("answerQ");
@@ -878,7 +897,7 @@
 
   var celebrate = document.getElementById("celebrate");
   yesBtn.addEventListener("click", function(e){
-    burst(e.clientX, e.clientY, 34);
+    burst(e.clientX, e.clientY, 24);
     celebrate.classList.add("show");
     if(!musicOn) startMusic();
     if(reduced) return;
@@ -892,8 +911,8 @@
       el.appendChild(heartSVG(Math.round(rand(16, 40)), pick(COLORS)));
       document.body.appendChild(el);
       setTimeout(function(){ el.remove(); }, 4800);
-      if(rains > 70) clearInterval(rainTimer);
-    }, 90);
+      if(rains > 44) clearInterval(rainTimer);
+    }, 130);
   });
   document.getElementById("closeCelebrate").addEventListener("click", function(){
     celebrate.classList.remove("show");
