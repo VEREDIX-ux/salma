@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>لسلمى</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#160a18; --bg2:#2a0f24; --ink:#fff5f7; --muted:#e8c3d0;
+    --rose:#ff4d7e; --rose2:#ff8fab; --gold:#f6c177; --card:rgba(255,255,255,.07);
+    --line:rgba(255,143,171,.28); --shadow:rgba(255,77,126,.35);
+    --star:255,220,232;
+  }
+  @media (prefers-color-scheme: light){
+    :root{
+      --bg:#fff0f3; --bg2:#ffd6e0; --ink:#4a1025; --muted:#8a4460;
+      --rose:#e91e63; --rose2:#ff6b9d; --gold:#c98a2d; --card:rgba(255,255,255,.55);
+      --line:rgba(233,30,99,.25); --shadow:rgba(233,30,99,.28);
+      --star:233,30,99;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; font-family:"Cairo",system-ui,sans-serif; color:var(--ink);
+    background:
+      radial-gradient(1100px 600px at 85% -10%, var(--bg2), transparent 60%),
+      radial-gradient(900px 700px at 0% 110%, var(--bg2), transparent 55%),
+      var(--bg);
+    min-height:100svh; overflow-x:hidden;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  #stars{position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:0}
+  .float-heart{position:fixed; bottom:-40px; pointer-events:none; z-index:1; opacity:0;
+    animation:rise linear forwards; will-change:transform,opacity}
+  @keyframes rise{
+    0%{transform:translateY(0) translateX(0) rotate(0deg) scale(.7); opacity:0}
+    10%{opacity:.75}
+    50%{transform:translateY(-55vh) translateX(24px) rotate(14deg) scale(1)}
+    100%{transform:translateY(-112vh) translateX(-18px) rotate(-12deg) scale(1.05); opacity:0}
+  }
+  main{position:relative; z-index:2; max-width:860px; margin:0 auto; padding:0 20px 70px}
+  section{padding:64px 0 8px; text-align:center}
+  h1,h2{font-family:"Amiri",serif; margin:0}
+  h2{font-size:clamp(2rem,6vw,2.9rem); line-height:1.3}
+  .sub{color:var(--muted); font-size:1.05rem; line-height:1.9; margin:10px auto 0; max-width:560px}
+
+  /* ---------- intro ---------- */
+  #intro{
+    position:fixed; inset:0; z-index:50; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; gap:8px; text-align:center; padding:24px;
+    background:
+      radial-gradient(800px 500px at 50% 0%, var(--bg2), transparent 65%), var(--bg);
+    transition:opacity .9s ease, visibility .9s;
+  }
+  #intro.gone{opacity:0; visibility:hidden; pointer-events:none}
+  #intro .for{color:var(--muted); font-size:1.05rem; letter-spacing:.5px}
+  #intro h1{font-size:clamp(4.2rem,17vw,7.5rem); line-height:1.25;
+    background:linear-gradient(120deg,var(--rose2),var(--rose) 55%,var(--gold));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    filter:drop-shadow(0 6px 26px var(--shadow));}
+  #intro .hint{color:var(--muted); margin:2px 0 26px; font-size:1.02rem}
+  #openBtn{
+    border:0; cursor:pointer; background:none; padding:10px; min-width:44px; min-height:44px;
+    -webkit-tap-highlight-color:transparent;
+  }
+  #openBtn svg{width:104px; height:104px; display:block;
+    filter:drop-shadow(0 10px 34px var(--shadow)); animation:beat 1.5s ease-in-out infinite}
+  @keyframes beat{0%,100%{transform:scale(1)}18%{transform:scale(1.13)}36%{transform:scale(.97)}54%{transform:scale(1.08)}}
+  #openBtn span{display:block; margin-top:14px; font-family:"Cairo",sans-serif;
+    font-weight:700; font-size:1.08rem; color:var(--ink)}
+
+  /* ---------- hero ---------- */
+  .moon{width:74px; height:74px; margin:26px auto 0; display:block;
+    filter:drop-shadow(0 0 22px rgba(246,193,119,.55))}
+  .hero h1{font-size:clamp(3.4rem,14vw,6rem); line-height:1.3;
+    background:linear-gradient(120deg,var(--rose2),var(--rose) 55%,var(--gold));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    filter:drop-shadow(0 6px 26px var(--shadow));}
+  .hero .line{font-family:"Amiri",serif; font-size:clamp(1.35rem,4.6vw,1.8rem);
+    line-height:2; margin:6px auto 0; max-width:620px}
+  .scroll-cue{margin-top:44px; color:var(--muted); font-size:.95rem}
+  .scroll-cue svg{width:26px; height:26px; display:block; margin:6px auto 0;
+    animation:bob 1.8s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+
+  /* ---------- letter ---------- */
+  .letter{
+    margin:34px auto 0; max-width:640px; text-align:right;
+    background:var(--card); border:1px solid var(--line); border-radius:26px;
+    padding:34px 30px 28px; backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+    box-shadow:0 24px 60px rgba(0,0,0,.18);
+  }
+  .letter p{font-family:"Amiri",serif; font-size:clamp(1.25rem,4.4vw,1.55rem);
+    line-height:2.15; margin:0; min-height:9.5em; white-space:pre-wrap}
+  .caret{display:inline-block; width:3px; height:1.05em; vertical-align:-.15em;
+    background:var(--rose); margin-inline-start:3px; animation:blink .8s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .sign{margin-top:18px; text-align:left; font-family:"Amiri",serif;
+    font-size:1.3rem; color:var(--rose2)}
+  .ghost-btn{
+    margin-top:26px; min-height:44px; padding:10px 26px; cursor:pointer;
+    font-family:"Cairo",sans-serif; font-weight:700; font-size:1rem; color:var(--ink);
+    background:var(--card); border:1px solid var(--line); border-radius:999px;
+    backdrop-filter:blur(10px); transition:transform .2s, border-color .2s;
+  }
+  .ghost-btn:active{transform:scale(.96)}
+
+  /* ---------- reasons ---------- */
+  .cards{display:grid; grid-template-columns:repeat(2,1fr); gap:16px;
+    margin:36px auto 0; max-width:640px}
+  @media (max-width:520px){.cards{grid-template-columns:1fr 1fr; gap:12px}}
+  .flip{perspective:900px; height:196px; cursor:pointer; -webkit-tap-highlight-color:transparent;
+    background:none; border:0; padding:0; font-family:inherit; color:inherit}
+  .flip-inner{display:block; position:relative; width:100%; height:100%; transition:transform .7s cubic-bezier(.3,1.4,.4,1);
+    transform-style:preserve-3d}
+  .flip.flipped .flip-inner{transform:rotateY(180deg)}
+  .face{position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;
+    border-radius:22px; padding:18px 14px; border:1px solid var(--line);
+    background:var(--card); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px)}
+  .face.back{transform:rotateY(180deg);
+    background:linear-gradient(150deg, var(--rose), #c2185b); color:#fff; border-color:transparent}
+  .face svg{width:34px; height:34px}
+  .face .t{font-family:"Amiri",serif; font-size:1.55rem; line-height:1.4}
+  .face .d{font-size:.98rem; line-height:1.85; margin:0}
+  .face .tap{font-size:.82rem; color:var(--muted)}
+
+  /* ---------- love meter ---------- */
+  #bigHeart{background:none; border:0; cursor:pointer; padding:8px; margin-top:26px;
+    min-width:44px; min-height:44px; -webkit-tap-highlight-color:transparent}
+  #bigHeart svg{width:min(190px,52vw); height:auto; display:block;
+    filter:drop-shadow(0 14px 40px var(--shadow)); transition:transform .15s}
+  #bigHeart:active svg{transform:scale(.92)}
+  .meter{max-width:440px; height:16px; margin:26px auto 0; border-radius:999px;
+    border:1px solid var(--line); background:var(--card); overflow:hidden}
+  .meter i{display:block; height:100%; width:0%; border-radius:999px;
+    background:linear-gradient(90deg,var(--rose2),var(--rose),var(--gold));
+    transition:width .35s ease}
+  #meterLabel{margin-top:14px; font-weight:700; font-size:1.1rem; min-height:1.8em}
+  #meterMsg{color:var(--muted); min-height:1.9em; margin:2px 0 0; line-height:1.9}
+
+  /* ---------- question ---------- */
+  .arena{position:relative; height:300px; max-width:640px; margin:30px auto 0}
+  .choice{
+    position:absolute; top:34%; transform:translate(-50%,-50%);
+    min-height:52px; padding:12px 40px; border-radius:999px; cursor:pointer;
+    font-family:"Cairo",sans-serif; font-weight:900; font-size:1.2rem; border:0;
+    transition:transform .25s ease, left .3s ease, top .3s ease, font-size .25s, padding .25s, opacity .3s;
+    -webkit-tap-highlight-color:transparent; white-space:nowrap;
+  }
+  #yesBtn{left:68%; color:#fff;
+    background:linear-gradient(135deg,var(--rose2),var(--rose));
+    box-shadow:0 14px 38px var(--shadow)}
+  #noBtn{left:30%; color:var(--ink); background:var(--card);
+    border:1px solid var(--line); backdrop-filter:blur(10px)}
+  #plea{min-height:1.9em; color:var(--rose2); font-family:"Amiri",serif;
+    font-size:1.35rem; margin:0}
+
+  footer{padding:80px 0 10px; text-align:center; color:var(--muted); line-height:2}
+  footer .f-heart{width:26px; height:26px; display:block; margin:0 auto 8px;
+    animation:beat 1.6s ease-in-out infinite}
+  footer .from{font-family:"Amiri",serif; font-size:1.35rem; color:var(--ink)}
+
+  /* music toggle */
+  #musicBtn{
+    position:fixed; top:calc(14px + env(safe-area-inset-top,0px)); inset-inline-start:14px; z-index:60;
+    width:48px; height:48px; border-radius:50%; cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    background:var(--card); border:1px solid var(--line); color:var(--ink);
+    backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+  }
+  #musicBtn svg{width:22px; height:22px}
+  #musicBtn .off{display:none}
+  #musicBtn.muted .on{display:none}
+  #musicBtn.muted .off{display:block}
+
+  /* celebration */
+  #celebrate{
+    position:fixed; inset:0; z-index:70; display:none; flex-direction:column;
+    align-items:center; justify-content:center; text-align:center; padding:26px; gap:6px;
+    background:radial-gradient(800px 520px at 50% 30%, var(--bg2), transparent 70%), var(--bg);
+  }
+  #celebrate.show{display:flex; animation:fadeIn .7s ease}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  #celebrate h2{font-size:clamp(2.6rem,10vw,4.4rem); line-height:1.45;
+    background:linear-gradient(120deg,var(--rose2),var(--rose) 55%,var(--gold));
+    -webkit-background-clip:text; background-clip:text; color:transparent}
+  #celebrate p{font-family:"Amiri",serif; font-size:clamp(1.3rem,5vw,1.7rem);
+    line-height:2.1; margin:8px 0 0; max-width:560px}
+  .rain-heart{position:fixed; top:-46px; z-index:71; pointer-events:none;
+    animation:fall linear forwards; will-change:transform,opacity}
+  @keyframes fall{
+    0%{transform:translateY(0) rotate(0deg); opacity:0}
+    8%{opacity:1}
+    100%{transform:translateY(114vh) rotate(320deg); opacity:.15}
+  }
+  .burst-heart{position:fixed; z-index:65; pointer-events:none; will-change:transform,opacity}
+
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:.01ms !important; animation-iteration-count:1 !important;
+      transition-duration:.01ms !important}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+
+<button id="musicBtn" class="muted" type="button" aria-label="تشغيل أو كتم الموسيقى">
+  <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+  <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><line x1="3" y1="3" x2="21" y2="21"/></svg>
+</button>
+
+<div id="intro">
+  <div class="for">فيه رسالة صغيرة مستنياكي يا</div>
+  <h1>سلمى</h1>
+  <p class="hint">اتعملت مخصوص ليكي انتي بس</p>
+  <button id="openBtn" type="button" aria-label="افتحي الرسالة">
+    <svg viewBox="0 0 24 24" fill="url(#hg)"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8fab"/><stop offset=".55" stop-color="#ff4d7e"/><stop offset="1" stop-color="#c2185b"/></linearGradient></defs><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+    <span>دوسي على القلب</span>
+  </button>
+</div>
+
+<main>
+  <section class="hero">
+    <svg class="moon" viewBox="0 0 24 24" fill="#f6c177" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    <h1>سلمى</h1>
+    <p class="line">لو النجوم كلها اتجمعت في السما،<br>برضو نورك انتي هيبقى أوضح منها.</p>
+    <div class="scroll-cue">كمّلي لتحت
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+    </div>
+  </section>
+
+  <section id="letterSec">
+    <h2>رسالة ليكي</h2>
+    <div class="letter">
+      <p><span id="typed"></span><span class="caret" id="caret"></span></p>
+      <div class="sign">— من قلبي، ليكي</div>
+    </div>
+    <button class="ghost-btn" id="replayBtn" type="button">اقريها من الأول تاني</button>
+  </section>
+
+  <section>
+    <h2>ليه انتي بالذات؟</h2>
+    <p class="sub">دوسي على كل كارت واكتشفي بنفسك</p>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section>
+    <h2>مقياس حبي ليكي</h2>
+    <p class="sub">دوسي على القلب واملّيه على آخره</p>
+    <button id="bigHeart" type="button" aria-label="دوسي على القلب">
+      <svg viewBox="0 0 24 24"><defs><linearGradient id="hg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8fab"/><stop offset="1" stop-color="#ff4d7e"/></linearGradient><clipPath id="heartClip"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></clipPath></defs>
+        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="none" stroke="#ff4d7e" stroke-width="1.1"/>
+        <rect id="heartFill" x="0" y="24" width="24" height="24" fill="url(#hg2)" clip-path="url(#heartClip)"/>
+      </svg>
+    </button>
+    <div class="meter" aria-hidden="true"><i id="meterBar"></i></div>
+    <div id="meterLabel">0%</div>
+    <p id="meterMsg">يلا، دوسي…</p>
+  </section>
+
+  <section>
+    <h2>سؤال أخير يا سلمى</h2>
+    <p class="sub" style="font-family:'Amiri',serif;font-size:1.5rem;color:var(--ink)">بتحبيني؟</p>
+    <div class="arena" id="arena">
+      <button class="choice" id="yesBtn" type="button">أيوه، بحبك</button>
+      <button class="choice" id="noBtn" type="button">لأ</button>
+    </div>
+    <p id="plea"></p>
+  </section>
+
+  <footer>
+    <svg class="f-heart" viewBox="0 0 24 24" fill="#ff4d7e" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+    <div class="from">من فارس… ليكي انتي بس يا سلمى</div>
+    <div>الصفحة دي هتفضل موجودة، زي ما حبي ليكي هيفضل موجود</div>
+  </footer>
+</main>
+
+<div id="celebrate" role="dialog" aria-label="احتفال">
+  <h2>وأنا بحبك أكتر</h2>
+  <p>كنت عارف إن قلبك هيختارني،<br>زي ما قلبي اختارك من أول مرة.<br>خليكي دايمًا جنبي يا سلمى.</p>
+  <button class="ghost-btn" id="closeCelebrate" type="button">ارجعي للصفحة</button>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var HEART = "M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z";
+  var COLORS = ["#ff4d7e","#ff8fab","#ffb3c6","#f6c177","#ff6b9d"];
+
+  function heartSVG(size, color){
+    var s = document.createElementNS("http://www.w3.org/2000/svg","svg");
+    s.setAttribute("viewBox","0 0 24 24");
+    s.setAttribute("width", size); s.setAttribute("height", size);
+    var p = document.createElementNS("http://www.w3.org/2000/svg","path");
+    p.setAttribute("d", HEART); p.setAttribute("fill", color);
+    s.appendChild(p);
+    return s;
+  }
+  function rand(a,b){ return a + Math.random()*(b-a); }
+  function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+
+  /* ---------- stars ---------- */
+  var canvas = document.getElementById("stars"), ctx = canvas.getContext("2d");
+  var starRGB = getComputedStyle(document.documentElement).getPropertyValue("--star").trim() || "255,220,232";
+  var stars = [];
+  function sizeCanvas(){
+    canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+    stars = [];
+    var n = Math.min(170, Math.floor(window.innerWidth * window.innerHeight / 9000));
+    for(var i=0;i<n;i++) stars.push({x:Math.random()*canvas.width, y:Math.random()*canvas.height,
+      r:rand(.6,1.9), p:rand(0,Math.PI*2), s:rand(.008,.03)});
+  }
+  sizeCanvas();
+  window.addEventListener("resize", sizeCanvas);
+  (function drawStars(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    for(var i=0;i<stars.length;i++){
+      var st = stars[i]; st.p += st.s;
+      var a = .35 + .65*Math.abs(Math.sin(st.p));
+      ctx.beginPath(); ctx.arc(st.x, st.y, st.r, 0, Math.PI*2);
+      ctx.fillStyle = "rgba(" + starRGB + "," + a.toFixed(3) + ")";
+      ctx.fill();
+    }
+    if(!reduced) requestAnimationFrame(drawStars);
+  })();
+
+  /* ---------- floating hearts ---------- */
+  function spawnFloat(){
+    if(document.hidden) return;
+    var el = document.createElement("div");
+    el.className = "float-heart";
+    el.style.left = rand(2,94) + "vw";
+    el.style.animationDuration = rand(7,13) + "s";
+    el.appendChild(heartSVG(Math.round(rand(14,34)), pick(COLORS)));
+    document.body.appendChild(el);
+    setTimeout(function(){ el.remove(); }, 13500);
+  }
+  if(!reduced){ setInterval(spawnFloat, 1100); for(var i=0;i<5;i++) setTimeout(spawnFloat, i*350); }
+
+  /* ---------- heart burst on tap ---------- */
+  function burst(x, y, count){
+    if(reduced) return;
+    for(var i=0;i<count;i++){
+      var el = document.createElement("div");
+      el.className = "burst-heart";
+      el.style.left = x + "px"; el.style.top = y + "px";
+      el.appendChild(heartSVG(Math.round(rand(12,26)), pick(COLORS)));
+      document.body.appendChild(el);
+      var ang = rand(0, Math.PI*2), dist = rand(50,150);
+      var dx = Math.cos(ang)*dist, dy = Math.sin(ang)*dist - 70;
+      el.animate([
+        {transform:"translate(-50%,-50%) scale(.5)", opacity:1},
+        {transform:"translate(calc(-50% + " + dx + "px), calc(-50% + " + dy + "px)) scale(1.1) rotate(" + rand(-70,70) + "deg)", opacity:0}
+      ], {duration:rand(750,1250), easing:"cubic-bezier(.2,.8,.3,1)"}).onfinish = (function(node){
+        return function(){ node.remove(); };
+      })(el);
+    }
+  }
+  document.addEventListener("pointerdown", function(e){
+    if(e.target.closest("button")) return;
+    burst(e.clientX, e.clientY, 7);
+  });
+
+  /* ---------- gentle music (WebAudio) ---------- */
+  var audioCtx = null, musicTimer = null, musicOn = false, noteIdx = 0;
+  var NOTES = [523.25, 659.25, 783.99, 659.25, 587.33, 739.99, 880.00, 739.99,
+               493.88, 587.33, 739.99, 587.33, 523.25, 659.25, 783.99, 1046.50];
+  function playNote(freq){
+    var t = audioCtx.currentTime;
+    [freq, freq*2].forEach(function(f, i){
+      var osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+      osc.type = "sine"; osc.frequency.value = f;
+      var peak = i === 0 ? .09 : .022;
+      g.gain.setValueAtTime(0, t);
+      g.gain.linearRampToValueAtTime(peak, t + .04);
+      g.gain.exponentialRampToValueAtTime(.0001, t + 1.9);
+      osc.connect(g); g.connect(audioCtx.destination);
+      osc.start(t); osc.stop(t + 2);
+    });
+  }
+  function startMusic(){
+    if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if(audioCtx.state === "suspended") audioCtx.resume();
+    if(musicTimer) return;
+    musicOn = true;
+    document.getElementById("musicBtn").classList.remove("muted");
+    playNote(NOTES[noteIdx++ % NOTES.length]);
+    musicTimer = setInterval(function(){ playNote(NOTES[noteIdx++ % NOTES.length]); }, 640);
+  }
+  function stopMusic(){
+    musicOn = false;
+    document.getElementById("musicBtn").classList.add("muted");
+    if(musicTimer){ clearInterval(musicTimer); musicTimer = null; }
+  }
+  document.getElementById("musicBtn").addEventListener("click", function(){
+    if(musicOn) stopMusic(); else startMusic();
+  });
+
+  /* ---------- intro ---------- */
+  var opened = false;
+  document.getElementById("openBtn").addEventListener("click", function(e){
+    if(opened) return; opened = true;
+    burst(e.clientX, e.clientY, 26);
+    document.getElementById("intro").classList.add("gone");
+    startMusic();
+    setTimeout(startTyping, 700);
+  });
+
+  /* ---------- typing letter ---------- */
+  var LETTER = "سلمى…\nعارفة؟ في ناس وجودهم في الدنيا بيعدّي عادي، وناس وجودهم بيغيّر شكل الدنيا كلها. وانتي من النوع التاني.\nضحكتك بتهدّي قلبي، وصوتك بيطمنّي، وقربك بيخلي أصعب يوم يعدّي كأنه ولا حاجة.\nمش محتاج مناسبة ولا سبب عشان أقولها: أنا بحبك. النهاردة، وبكرة، وكل يوم جاي.";
+  var typedEl = document.getElementById("typed"), caret = document.getElementById("caret");
+  var typeTimer = null;
+  function startTyping(){
+    clearInterval(typeTimer);
+    typedEl.textContent = "";
+    caret.style.display = "inline-block";
+    if(reduced){ typedEl.textContent = LETTER; caret.style.display = "none"; return; }
+    var i = 0;
+    typeTimer = setInterval(function(){
+      i++;
+      typedEl.textContent = LETTER.slice(0, i);
+      var ch = LETTER[i-1];
+      if(i >= LETTER.length){ clearInterval(typeTimer); setTimeout(function(){ caret.style.display = "none"; }, 1600); }
+      else if(ch === "." || ch === "…"){ clearInterval(typeTimer); setTimeout(function(){ resume(i); }, 420); }
+    }, 42);
+    function resume(from){
+      i = from;
+      typeTimer = setInterval(function(){
+        i++;
+        typedEl.textContent = LETTER.slice(0, i);
+        var ch = LETTER[i-1];
+        if(i >= LETTER.length){ clearInterval(typeTimer); setTimeout(function(){ caret.style.display = "none"; }, 1600); }
+        else if(ch === "." || ch === "…"){ clearInterval(typeTimer); setTimeout(function(){ resume(i); }, 420); }
+      }, 42);
+    }
+  }
+  document.getElementById("replayBtn").addEventListener("click", startTyping);
+  /* if she scrolls to the letter before opening finishes typing, it's already running */
+
+  /* ---------- reason cards ---------- */
+  var REASONS = [
+    {t:"ضحكتك", d:"أجمل صوت ممكن يبدأ بيه يومي، وآخر صوت أحب أنام وأنا فاكره."},
+    {t:"عيونك", d:"فيهم كلام كتير ما بيتقالش، وأنا بحب أقراه كل مرة من الأول."},
+    {t:"قلبك", d:"أحنّ مكان عرفته في الدنيا، وكل ما أتعب بلاقي راحتي عنده."},
+    {t:"وجودك", d:"بيحوّل أي مكان عادي لبيت، وأي يوم عادي لذكرى حلوة."}
+  ];
+  var cardsEl = document.getElementById("cards");
+  REASONS.forEach(function(r){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "flip";
+    b.setAttribute("aria-label", r.t + " — دوسي عشان تعرفي ليه");
+    b.innerHTML =
+      '<span class="flip-inner">' +
+        '<span class="face front">' +
+          '<svg viewBox="0 0 24 24" fill="#ff4d7e"><path d="' + HEART + '"/></svg>' +
+          '<span class="t">' + r.t + '</span><span class="tap">دوسي هنا</span>' +
+        '</span>' +
+        '<span class="face back"><span class="d">' + r.d + '</span></span>' +
+      '</span>';
+    b.addEventListener("click", function(e){
+      b.classList.toggle("flipped");
+      if(b.classList.contains("flipped")) burst(e.clientX, e.clientY, 8);
+    });
+    cardsEl.appendChild(b);
+  });
+
+  /* ---------- love meter ---------- */
+  var love = 0, loveDone = false;
+  var fill = document.getElementById("heartFill");
+  var bar = document.getElementById("meterBar");
+  var label = document.getElementById("meterLabel");
+  var msg = document.getElementById("meterMsg");
+  var MILESTONES = [
+    [100, "خلاص، القلب اتملى على آخره… ولسه بيزيد كل يوم."],
+    [75, "قرب يفيض من كتر الحب!"],
+    [50, "نص القلب بقى ليكي، والنص التاني في الطريق."],
+    [25, "بدأ يملى… كمّلي دوس."],
+    [1, "أيوه كده، دوسي تاني وتالت."]
+  ];
+  document.getElementById("bigHeart").addEventListener("click", function(e){
+    burst(e.clientX, e.clientY, 6);
+    if(loveDone){
+      label.textContent = "∞%";
+      msg.textContent = "قلتلك… المقياس نفسه مش قادر يقيسه.";
+      return;
+    }
+    love = Math.min(100, love + Math.round(rand(4, 9)));
+    fill.setAttribute("y", String(24 - 24 * love / 100));
+    bar.style.width = love + "%";
+    label.textContent = love + "%";
+    for(var i=0;i<MILESTONES.length;i++){
+      if(love >= MILESTONES[i][0]){ msg.textContent = MILESTONES[i][1]; break; }
+    }
+    if(love >= 100){
+      loveDone = true;
+      var r = this.getBoundingClientRect();
+      burst(r.left + r.width/2, r.top + r.height/2, 30);
+    }
+  });
+
+  /* ---------- the question ---------- */
+  var yesBtn = document.getElementById("yesBtn");
+  var noBtn = document.getElementById("noBtn");
+  var arena = document.getElementById("arena");
+  var plea = document.getElementById("plea");
+  var NO_TEXTS = ["لأ", "متأكدة؟", "فكري تاني", "آخر كلام؟", "قلبك بيقول غير كده", "مستحيل أصدق", "لأ لأ لأ"];
+  var PLEAS = ["", "طب بصي في عيني وقوليها…", "الزرار نفسه مش مصدقك على فكرة.",
+               "كل مرة بتدوسي لأ، حبي ليكي بيزيد.", "خلاص بقى، قولي أيوه وريحيني.",
+               "أنا وقلبي مستنيين كلمة واحدة منك."];
+  var noCount = 0;
+  function flee(){
+    noCount++;
+    noBtn.textContent = NO_TEXTS[Math.min(noCount, NO_TEXTS.length - 1)];
+    plea.textContent = PLEAS[Math.min(noCount, PLEAS.length - 1)];
+    var aw = arena.clientWidth, ah = arena.clientHeight;
+    var bw = noBtn.offsetWidth, bh = noBtn.offsetHeight;
+    noBtn.style.left = rand(bw/2 + 6, Math.max(bw/2 + 7, aw - bw/2 - 6)) + "px";
+    noBtn.style.top = rand(bh/2 + 6, Math.max(bh/2 + 7, ah - bh/2 - 6)) + "px";
+    var shrink = Math.max(.55, 1 - noCount * .09);
+    noBtn.style.transform = "translate(-50%,-50%) scale(" + shrink + ")";
+    var grow = Math.min(1.9, 1 + noCount * .16);
+    yesBtn.style.transform = "translate(-50%,-50%) scale(" + grow + ")";
+    if(noCount >= 7) noBtn.style.opacity = ".35";
+  }
+  noBtn.addEventListener("pointerenter", flee);
+  noBtn.addEventListener("click", function(e){ e.preventDefault(); flee(); });
+  noBtn.addEventListener("touchstart", function(e){ e.preventDefault(); flee(); }, {passive:false});
+
+  var celebrate = document.getElementById("celebrate");
+  yesBtn.addEventListener("click", function(e){
+    burst(e.clientX, e.clientY, 34);
+    celebrate.classList.add("show");
+    if(!musicOn) startMusic();
+    if(reduced) return;
+    var rains = 0;
+    var rainTimer = setInterval(function(){
+      rains++;
+      var el = document.createElement("div");
+      el.className = "rain-heart";
+      el.style.left = rand(1, 96) + "vw";
+      el.style.animationDuration = rand(2.6, 4.6) + "s";
+      el.appendChild(heartSVG(Math.round(rand(16, 40)), pick(COLORS)));
+      document.body.appendChild(el);
+      setTimeout(function(){ el.remove(); }, 4800);
+      if(rains > 70) clearInterval(rainTimer);
+    }, 90);
+  });
+  document.getElementById("closeCelebrate").addEventListener("click", function(){
+    celebrate.classList.remove("show");
+  });
+})();
+</script>
+</body>
+</html>
